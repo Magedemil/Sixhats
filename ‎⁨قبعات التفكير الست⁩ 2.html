@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f1117">
+<title>اختبار قبعات التفكير الست</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1117; --surface:#181c27; --card:#1e2335; --border:#2a3050;
+  --accent:#f5a623; --accent2:#e8583a; --accent-dark:#1a1408;
+  --green:#34c97b; --red:#e84545; --blue:#7eb8f7; --purple:#b87ef7;
+  --text:#e8ecf4; --muted:#6b7499;
+  --white-hat:#e8ecf4; --black-hat:#9aa3c9; --yellow-hat:#f0c94a;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{
+  background:var(--bg); color:var(--text); font-family:'Cairo',sans-serif;
+  direction:rtl; min-height:100vh; padding-bottom:40px;
+}
+.wrap{ max-width:480px; margin:0 auto; padding:0 16px; }
+
+header{
+  background:linear-gradient(135deg,#1a1f35,#0f1117);
+  border-bottom:1px solid var(--border);
+  padding:18px 20px; position:sticky; top:0; z-index:100;
+  display:flex; align-items:center; gap:13px;
+}
+.logo{
+  width:46px; height:46px; border-radius:13px; flex-shrink:0;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:0 4px 16px rgba(245,166,35,.3);
+  display:flex; align-items:center; justify-content:center; font-size:1.5rem;
+}
+.htitle{ font-family:'Tajawal',sans-serif; font-weight:800; font-size:1.08rem; }
+.hsub{ font-size:.72rem; color:var(--muted); margin-top:2px; }
+
+.screen{ padding:20px 0 10px; animation:fadeUp .35s ease both; }
+@keyframes fadeUp{ from{opacity:0; transform:translateY(10px);} to{opacity:1;} }
+
+/* Intro screen */
+.intro-card{
+  background:var(--card); border:1px solid var(--border); border-radius:20px;
+  padding:26px 20px; text-align:center;
+}
+.intro-emoji{ font-size:3rem; margin-bottom:10px; }
+.intro-title{ font-family:'Tajawal'; font-weight:800; font-size:1.25rem; margin-bottom:10px; }
+.intro-desc{ color:var(--muted); font-size:.9rem; line-height:1.8; margin-bottom:20px; }
+.hats-preview{ display:flex; justify-content:center; gap:8px; margin-bottom:22px; flex-wrap:wrap; }
+.hat-dot{ width:28px; height:28px; border-radius:50%; border:2px solid var(--border); }
+
+/* Buttons */
+.btn-primary{
+  width:100%; background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:var(--accent-dark); font-family:'Cairo'; font-weight:900; font-size:1rem;
+  border:none; border-radius:50px; padding:15px 20px; cursor:pointer;
+  box-shadow:0 6px 20px rgba(245,166,35,.28); transition:transform .15s;
+}
+.btn-primary:active{ transform:scale(.97); }
+.btn-secondary{
+  width:100%; background:var(--surface); border:1px solid var(--border);
+  color:var(--text); font-family:'Cairo'; font-weight:700; font-size:.92rem;
+  border-radius:50px; padding:13px 20px; cursor:pointer; margin-top:10px;
+}
+
+/* Progress */
+.progress-wrap{ margin-bottom:18px; }
+.progress-top{ display:flex; justify-content:space-between; font-size:.78rem; color:var(--muted); margin-bottom:7px; font-weight:700; }
+.progress-bar{ height:7px; background:var(--surface); border:1px solid var(--border); border-radius:99px; overflow:hidden; }
+.progress-fill{ height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); border-radius:99px; transition:width .35s ease; }
+
+/* Question */
+.q-card{
+  background:var(--card); border:1px solid var(--border); border-radius:18px;
+  padding:22px 18px; margin-bottom:16px;
+}
+.q-text{ font-family:'Tajawal'; font-weight:800; font-size:1.08rem; line-height:1.6; }
+
+.opt{
+  display:block; width:100%; text-align:right;
+  background:var(--surface); border:1px solid var(--border); border-radius:14px;
+  padding:14px 16px; margin-bottom:10px; color:var(--text);
+  font-family:'Cairo'; font-size:.92rem; line-height:1.6; cursor:pointer;
+  animation:fadeUp .3s ease both; transition:border-color .15s, background .15s;
+}
+.opt:active{ transform:scale(.985); }
+.opt.chosen{ border-color:var(--accent); background:rgba(245,166,35,.12); }
+
+/* Result */
+.result-hero{
+  background:var(--card); border:1px solid var(--border); border-radius:20px;
+  padding:28px 20px; text-align:center; margin-bottom:16px;
+}
+.result-dot{
+  width:64px; height:64px; border-radius:50%; margin:0 auto 14px;
+  border:3px solid var(--border); box-shadow:0 6px 20px rgba(0,0,0,.4);
+}
+.result-name{ font-family:'Tajawal'; font-weight:900; font-size:1.4rem; margin-bottom:6px; }
+.result-score{ color:var(--muted); font-size:.85rem; margin-bottom:14px; font-weight:700; }
+.result-desc{ font-size:.92rem; line-height:1.85; color:var(--text); }
+
+.sec-title{ font-weight:800; font-size:.9rem; margin:22px 0 4px; }
+.sec-divider{ width:36px; height:2px; background:linear-gradient(90deg,var(--accent),transparent); border-radius:99px; margin-bottom:14px; }
+
+.bar-row{ display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+.bar-dot{ width:22px; height:22px; border-radius:50%; border:2px solid var(--border); flex-shrink:0; }
+.bar-track{ flex:1; height:20px; background:var(--surface); border:1px solid var(--border); border-radius:99px; overflow:hidden; position:relative; }
+.bar-fill{ height:100%; border-radius:99px; transition:width .5s ease; }
+.bar-label{ font-size:.78rem; color:var(--muted); width:96px; flex-shrink:0; font-weight:700; }
+.bar-count{ font-family:'Tajawal'; font-weight:800; font-size:.82rem; width:26px; text-align:left; flex-shrink:0; }
+
+.hidden{ display:none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🎩</div>
+  <div>
+    <div class="htitle">اختبار قبعات التفكير الست</div>
+    <div class="hsub">اعرف انت بتفكر بإنهي قبعة أكتر</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- INTRO -->
+  <div class="screen" id="introScreen">
+    <div class="intro-card">
+      <div class="intro-emoji">🎩</div>
+      <div class="intro-title">جاهز تعرف قبعتك؟</div>
+      <div class="intro-desc" id="introDesc">
+        أسئلة سريعة عن مواقف خدمة يومية، اختار الإجابة الأقرب لطبيعتك في كل سؤال،
+        وفي الآخر هتعرف انت أقرب لأي قبعة من قبعات التفكير الست.
+      </div>
+      <div class="hats-preview">
+        <div class="hat-dot" style="background:#e8ecf4"></div>
+        <div class="hat-dot" style="background:#e84545"></div>
+        <div class="hat-dot" style="background:#111"></div>
+        <div class="hat-dot" style="background:#f0c94a"></div>
+        <div class="hat-dot" style="background:#34c97b"></div>
+        <div class="hat-dot" style="background:#4a8fe8"></div>
+      </div>
+      <button class="btn-primary" onclick="startQuiz()">يلا نبدأ</button>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="screen hidden" id="quizScreen">
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span id="qCounter">سؤال ١</span>
+        <span id="qPercent">٪</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    </div>
+    <div class="q-card">
+      <div class="q-text" id="qText"></div>
+    </div>
+    <div id="optsWrap"></div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="screen hidden" id="resultScreen">
+    <div class="result-hero">
+      <div class="result-dot" id="resDot"></div>
+      <div class="result-name" id="resName"></div>
+      <div class="result-score" id="resScore"></div>
+      <div class="result-desc" id="resDesc"></div>
+    </div>
+
+    <div class="sec-title">توزيع إجاباتك على القبعات</div>
+    <div class="sec-divider"></div>
+    <div id="barsWrap"></div>
+
+    <button class="btn-secondary" onclick="restartQuiz()">أعمل الاختبار تاني</button>
+  </div>
+
+</div>
+
+<script>
+const HATS = {
+  white:  { name:'القبعة البيضاء', color:'#e8ecf4', desc:'بتفكر بالحقائق والمعلومات والبيانات الموضوعية. بتحب تجمع المعلومات وتفهم الصورة كاملة قبل ما تحكم على أي حاجة.' },
+  red:    { name:'القبعة الحمراء', color:'#e84545', desc:'بتفكر بمشاعرك وحدسك أكتر من التحليل. قراراتك بتتأثر بإحساسك الداخلي، وده بيعطيك حساسية عالية لمشاعر اللي حواليك.' },
+  black:  { name:'القبعة السوداء', color:'#9aa3c9', desc:'بتفكر بحذر وبتلاحظ المخاطر والعيوب قبل أي حاجة تانية. ده بيخليك حريص وبتحمي نفسك واللي حواليك من قرارات متسرعة.' },
+  yellow: { name:'القبعة الصفراء', color:'#f0c94a', desc:'بتفكر بإيجابية وبتشوف الفرص والفايدة في أي موقف. متفائل وبتحفّز اللي حواليك، وده بيساعد الجروب يفضل متحمس.' },
+  green:  { name:'القبعة الخضراء', color:'#34c97b', desc:'بتفكر بإبداع وبتحب الأفكار الجديدة والحلول غير التقليدية. دايمًا بتجرب حاجات مختلفة وبتكسر الروتين.' },
+  blue:   { name:'القبعة الزرقاء', color:'#4a8fe8', desc:'بتفكر بتنظيم، بتحب تدير الموقف وتحدد الأولويات والخطوات. الناس بتلجأ لك عشان ترتب الفوضى وتوصل للهدف.' }
+};
+
+const QUESTIONS = [
+  {
+    text: "قبل اجتماع الخدام بدقائق، لقيت لسه فيه وقت فاضي. غالبًا هتلاقي نفسك…",
+    options: [
+      { hat:'white',  text:'بتراجع كشف الحضور أو أي بيانات تخص الاجتماع.' },
+      { hat:'red',    text:'بتقعد مع حد شكله مضايق وتسلم عليه.' },
+      { hat:'black',  text:'بتلف تبص لو في حاجة ناقصة قبل ما الاجتماع يبدأ.' },
+      { hat:'yellow', text:'بتشجع الموجودين وتهزر معاهم عشان الجو يبقى لطيف.' },
+      { hat:'green',  text:'بتفكر في نشاط صغير أو كاسر جليد يتعمل.' },
+      { hat:'blue',   text:'بتتأكد إن كل حاجة ماشية حسب الجدول.' }
+    ]
+  },
+  {
+    text: "بعد نهاية يوم خدمة، أكتر سؤال بيدور في دماغك هو…",
+    options: [
+      { hat:'white',  text:'كام واحد حضر؟ وإيه اللي حصل بالظبط؟' },
+      { hat:'red',    text:'يا ترى المخدومين كانوا مبسوطين؟' },
+      { hat:'black',  text:'إيه الحاجة اللي محتاجة تتحسن المرة الجاية؟' },
+      { hat:'yellow', text:'إيه أكتر حاجة نجحت النهارده؟' },
+      { hat:'green',  text:'يا ترى ممكن نجرب فكرة مختلفة الأسبوع الجاي؟' },
+      { hat:'blue',   text:'الاجتماع الجاي محتاج يتجهز من دلوقتي.' }
+    ]
+  },
+  {
+    text: "مخدوم جديد دخل الكنيسة لأول مرة. أول حاجة بتعملها تلقائيًا…",
+    options: [
+      { hat:'white',  text:'تحاول تعرف اسمه وسنه وبعض المعلومات عنه.' },
+      { hat:'red',    text:'تحاول تخليه يحس إنه مرحب بيه.' },
+      { hat:'black',  text:'تتابع لو واقف لوحده أو محتاج مساعدة.' },
+      { hat:'yellow', text:'تعرفه على باقي الشباب وتشجعه يشارك.' },
+      { hat:'green',  text:'تلاقي طريقة مبتكرة تكسر رهبة أول مرة.' },
+      { hat:'blue',   text:'تشوف مين أنسب خادم يتابعه.' }
+    ]
+  },
+  {
+    text: "حصل تغيير مفاجئ في برنامج اليوم. إنت غالبًا…",
+    options: [
+      { hat:'white',  text:'تسأل إيه اللي اتغير بالظبط.' },
+      { hat:'red',    text:'تشوف الناس متقبلة التغيير ولا لأ.' },
+      { hat:'black',  text:'تفكر إيه المشاكل اللي ممكن تحصل بسبب التغيير.' },
+      { hat:'yellow', text:'تقول "أكيد هنطلع بحاجة حلوة".' },
+      { hat:'green',  text:'تبدأ تقترح بدائل مختلفة.' },
+      { hat:'blue',   text:'تعيد ترتيب البرنامج بسرعة.' }
+    ]
+  },
+  {
+    text: "أثناء التحضير لمؤتمر أو رحلة. أكتر دور بتلاقي نفسك بتعمله…",
+    options: [
+      { hat:'white',  text:'مراجعة الأسماء والتفاصيل.' },
+      { hat:'red',    text:'الاهتمام إن كل الناس تكون مرتاحة.' },
+      { hat:'black',  text:'مراجعة أي نقطة ممكن تتنسي.' },
+      { hat:'yellow', text:'نشر الحماس بين الفريق.' },
+      { hat:'green',  text:'اقتراح أفكار جديدة للبرنامج.' },
+      { hat:'blue',   text:'متابعة التنفيذ وتقسيم المهام.' }
+    ]
+  },
+  {
+    text: 'لو مخدوم قالك: "أنا مش عايز أكمل خدمة." غالبًا أول رد فعل هيكون…',
+    options: [
+      { hat:'white',  text:'أسأله إيه اللي حصل بالتفصيل.' },
+      { hat:'red',    text:'أحاول أسمعه من غير ما أقاطعه.' },
+      { hat:'black',  text:'أفكر إيه الأسباب اللي وصلته لكده.' },
+      { hat:'yellow', text:'أفكره بالحاجات الجميلة اللي عملها.' },
+      { hat:'green',  text:'أقترح طريقة مختلفة يخدم بيها.' },
+      { hat:'blue',   text:'أفكر في خطوات المتابعة بعد المقابلة.' }
+    ]
+  },
+  {
+    text: "في اجتماع للخدام، فيه نقاش طويل ومحدش عارف ياخد قرار. إنت غالبًا…",
+    options: [
+      { hat:'white',  text:'تطلب معلومات أكتر قبل القرار.' },
+      { hat:'red',    text:'تلاحظ شعور الناس في الاجتماع.' },
+      { hat:'black',  text:'تلفت النظر لحاجة ممكن تكون اتنسيت.' },
+      { hat:'yellow', text:'تشجع الناس يكملوا النقاش بإيجابية.' },
+      { hat:'green',  text:'تقترح حل جديد محدش قاله.' },
+      { hat:'blue',   text:'تلخص الكلام وتقترح طريقة للحسم.' }
+    ]
+  },
+  {
+    text: "لو اتطلب منك تخدم فصل جديد لأول مرة. أول حاجة هتعملها…",
+    options: [
+      { hat:'white',  text:'تعرف معلومات عن المرحلة العمرية.' },
+      { hat:'red',    text:'تحاول تتخيل احتياجاتهم النفسية.' },
+      { hat:'black',  text:'تفكر في التحديات اللي ممكن تواجهك.' },
+      { hat:'yellow', text:'تتحمس للفرصة الجديدة.' },
+      { hat:'green',  text:'تبدأ تفكر في أسلوب مختلف للخدمة.' },
+      { hat:'blue',   text:'تحط خطة لأول شهر.' }
+    ]
+  }
+];
+
+let currentQ = 0;
+let scores = { white:0, red:0, black:0, yellow:0, green:0, blue:0 };
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1; i>0; i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function toArabicDigits(n){
+  const map = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  return String(n).split('').map(d => map[+d] ?? d).join('');
+}
+
+function initIntro(){
+  document.getElementById('introDesc').textContent =
+    `${toArabicDigits(QUESTIONS.length)} أسئلة سريعة عن مواقف خدمة يومية، اختار الإجابة الأقرب لطبيعتك في كل سؤال، وفي الآخر هتعرف انت أقرب لأي قبعة من قبعات التفكير الست.`;
+}
+initIntro();
+
+function startQuiz(){
+  currentQ = 0;
+  scores = { white:0, red:0, black:0, yellow:0, green:0, blue:0 };
+  document.getElementById('introScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = QUESTIONS[currentQ];
+  document.getElementById('qCounter').textContent = `سؤال ${toArabicDigits(currentQ+1)} من ${toArabicDigits(QUESTIONS.length)}`;
+  const pct = Math.round(((currentQ+1)/QUESTIONS.length)*100);
+  document.getElementById('qPercent').textContent = toArabicDigits(pct) + '٪';
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('qText').textContent = q.text;
+
+  const shuffled = shuffle(q.options);
+  const wrap = document.getElementById('optsWrap');
+  wrap.innerHTML = '';
+  shuffled.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt';
+    btn.style.animationDelay = (idx*0.04)+'s';
+    btn.textContent = opt.text;
+    btn.onclick = () => selectOption(opt.hat, btn);
+    wrap.appendChild(btn);
+  });
+}
+
+function selectOption(hat, btnEl){
+  document.querySelectorAll('.opt').forEach(b => b.disabled = true);
+  btnEl.classList.add('chosen');
+  scores[hat]++;
+  setTimeout(() => {
+    currentQ++;
+    if(currentQ < QUESTIONS.length){
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  }, 350);
+}
+
+function showResult(){
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.remove('hidden');
+
+  let topHat = 'white', topScore = -1;
+  Object.keys(scores).forEach(h => { if(scores[h] > topScore){ topScore = scores[h]; topHat = h; } });
+
+  const tiedHats = Object.keys(scores).filter(h => scores[h] === topScore);
+  const info = HATS[topHat];
+
+  document.getElementById('resDot').style.background = info.color;
+  document.getElementById('resName').textContent = info.name;
+  document.getElementById('resName').style.color = info.color;
+
+  const total = QUESTIONS.length;
+  if(tiedHats.length > 1){
+    const names = tiedHats.map(h => HATS[h].name).join(' و ');
+    document.getElementById('resScore').textContent = `متعادل مع: ${names} — ${toArabicDigits(topScore)} من ${toArabicDigits(total)}`;
+  } else {
+    document.getElementById('resScore').textContent = `${toArabicDigits(topScore)} من ${toArabicDigits(total)} إجابات`;
+  }
+  document.getElementById('resDesc').textContent = info.desc;
+
+  const order = ['white','red','black','yellow','green','blue'];
+  const barsWrap = document.getElementById('barsWrap');
+  barsWrap.innerHTML = '';
+  order.forEach(h => {
+    const s = scores[h];
+    const pct = Math.round((s/total)*100);
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    row.innerHTML = `
+      <div class="bar-dot" style="background:${HATS[h].color}"></div>
+      <div class="bar-label">${HATS[h].name}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:${HATS[h].color}"></div></div>
+      <div class="bar-count">${toArabicDigits(s)}/${toArabicDigits(total)}</div>
+    `;
+    barsWrap.appendChild(row);
+  });
+}
+
+function restartQuiz(){
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('introScreen').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
